@@ -4,6 +4,8 @@ import dogImg from './assets/dog.webp'
 import geminiImg from './assets/Gemini_Generated_Image_slkounslkounslko.png'
 import teddyImg from './assets/teddy.png'
 import chocolateImg from './assets/chocolate.png'
+import promiseImg from './assets/promise.png'
+import hugImg from './assets/hug.png'
 
 function App() {
   const [isHoveringNo, setIsHoveringNo] = useState(false)
@@ -35,23 +37,51 @@ function App() {
     setWrongAnswer(false)
   }
 
+  const getModalQuestion = () => {
+    switch (targetDay) {
+      case 2: return "What's Miss Siddhi's favorite Dosa place?"
+      case 3: return "What's Mr. Bhavishya's Shoe size?"
+      case 4: return "What's that place of which we love the food but we never went?"
+      case 5: return "What's my favorite color bra that you have?"
+      default: return ""
+    }
+  }
+
+  const getModalEmoji = () => {
+    switch (targetDay) {
+      case 2: return "🍽️"
+      case 3: return "👟"
+      case 4: return "🥟"
+      case 5: return "💜"
+      default: return "❓"
+    }
+  }
+
   const checkAnswer = () => {
-    if (targetDay === 2) {
-      if (modalAnswer.toLowerCase().trim() === 'karnatic') {
-        setShowModal(false)
-        setCurrentDay(2)
-        setWrongAnswer(false)
-      } else {
-        setWrongAnswer(true)
-      }
-    } else if (targetDay === 3) {
-      if (modalAnswer.trim() === '10') {
-        setShowModal(false)
-        setCurrentDay(3)
-        setWrongAnswer(false)
-      } else {
-        setWrongAnswer(true)
-      }
+    const answer = modalAnswer.toLowerCase().trim()
+    let isCorrect = false
+    
+    switch (targetDay) {
+      case 2:
+        isCorrect = answer === 'karnatic'
+        break
+      case 3:
+        isCorrect = modalAnswer.trim() === '10'
+        break
+      case 4:
+        isCorrect = answer === 'madam momos'
+        break
+      case 5:
+        isCorrect = answer === 'voilet' || answer === 'violet'
+        break
+    }
+    
+    if (isCorrect) {
+      setShowModal(false)
+      setCurrentDay(targetDay)
+      setWrongAnswer(false)
+    } else {
+      setWrongAnswer(true)
     }
   }
 
@@ -63,12 +93,10 @@ function App() {
     >
       <div className="bg-white rounded-2xl p-6 sm:p-8 max-w-md w-full shadow-2xl">
         <h3 className="text-xl sm:text-2xl font-bold text-pink-600 mb-4">
-          {targetDay === 2 ? "🍽️ Question Time!" : "👟 Question Time!"}
+          {getModalEmoji()} Question Time!
         </h3>
         <p className="text-base sm:text-lg text-gray-700 mb-6">
-          {targetDay === 2 
-            ? "What's Miss Siddhi's favorite Dosa place?" 
-            : "What's Mr. Bhavishya's Shoe size?"}
+          {getModalQuestion()}
         </p>
         <input
           type="text"
@@ -106,14 +134,82 @@ function App() {
     </div>
   )
 
+  // Day 5 Screen
+  if (saidYes && currentDay === 5) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-violet-200 via-purple-300 to-fuchsia-300 flex flex-col items-center justify-center overflow-hidden p-4">
+        <div className="flex flex-col sm:flex-row items-center gap-4 mb-6 sm:mb-8">
+          <h1 className="text-6xl sm:text-8xl md:text-9xl font-bold text-violet-700 animate-pulse drop-shadow-lg">
+            Day 5
+          </h1>
+        </div>
+        
+        <img 
+          src={hugImg} 
+          alt="Hug" 
+          className="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 object-cover rounded-2xl shadow-2xl"
+        />
+        
+        <p className="mt-6 sm:mt-8 text-lg sm:text-2xl text-violet-800 font-semibold text-center px-4">
+          🤗 At some days I only want to be wrapped around your arms 🤗
+        </p>
+        <p className="mt-3 sm:mt-4 text-base sm:text-xl text-violet-700 font-bold text-center px-4">
+          And I wish that time could stop ⏰💜
+        </p>
+      </div>
+    )
+  }
+
+  // Day 4 Screen
+  if (saidYes && currentDay === 4) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-green-100 via-teal-200 to-cyan-300 flex flex-col items-center justify-center overflow-hidden p-4">
+        {modalJSX}
+        
+        <div className="flex flex-col sm:flex-row items-center gap-4 mb-6 sm:mb-8">
+          <h1 className="text-6xl sm:text-8xl md:text-9xl font-bold text-teal-700 animate-pulse drop-shadow-lg">
+            Day 4
+          </h1>
+          <button
+            onClick={() => openDayModal(5)}
+            className="px-4 sm:px-6 py-2 sm:py-3 bg-teal-500 hover:bg-teal-600 active:bg-teal-700 text-white rounded-full font-semibold text-base sm:text-lg transition-all hover:scale-105 shadow-lg"
+          >
+            Go to Day 5 →
+          </button>
+        </div>
+        
+        <img 
+          src={promiseImg} 
+          alt="Promise" 
+          className="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 object-cover rounded-2xl shadow-2xl"
+        />
+        
+        <p className="mt-6 sm:mt-8 text-lg sm:text-2xl text-teal-800 font-semibold text-center px-4">
+          🤞 I promise to protect you from all around 🤞
+        </p>
+        <p className="mt-3 sm:mt-4 text-base sm:text-xl text-teal-700 font-bold text-center px-4">
+          And always give you a warm and comforting environment 🏠💕
+        </p>
+      </div>
+    )
+  }
+
   // Day 3 Screen
   if (saidYes && currentDay === 3) {
     return (
       <div className="min-h-screen bg-gradient-to-b from-amber-100 via-amber-200 to-orange-300 flex flex-col items-center justify-center overflow-hidden p-4">
+        {modalJSX}
+        
         <div className="flex flex-col sm:flex-row items-center gap-4 mb-6 sm:mb-8">
           <h1 className="text-6xl sm:text-8xl md:text-9xl font-bold text-amber-700 animate-pulse drop-shadow-lg">
             Day 3
           </h1>
+          <button
+            onClick={() => openDayModal(4)}
+            className="px-4 sm:px-6 py-2 sm:py-3 bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white rounded-full font-semibold text-base sm:text-lg transition-all hover:scale-105 shadow-lg"
+          >
+            Go to Day 4 →
+          </button>
         </div>
         
         <img 
