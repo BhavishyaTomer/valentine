@@ -12,6 +12,7 @@ function App() {
   const [noButtonPosition, setNoButtonPosition] = useState({ x: 0, y: 0 })
   const [hasHoveredNo, setHasHoveredNo] = useState(false)
   const [saidYes, setSaidYes] = useState(false)
+
   
   // Day navigation
   const [currentDay, setCurrentDay] = useState(1)
